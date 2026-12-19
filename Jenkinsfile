@@ -36,7 +36,7 @@ pipeline {
                         passwordVariable: 'DOCKERHUB_TOKEN'
                     )
                 ]) {
-                    sh 'chmod +x deploy.sh && ./deploy.sh dev'
+                    sh 'sh 'chmod +x build.sh && BRANCH_OVERRIDE=dev ./build.sh''
                 }
             }
         }
