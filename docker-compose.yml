@@ -1,10 +1,9 @@
-
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
-    image: devops-build:latest
+    image: ${APP_IMAGE:-devops-build:latest}
     container_name: devops-build-app
     ports:
       - "80:80"
