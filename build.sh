@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-BRANCH=$(git branch --show-current)
+BRANCH="${BRANCH_OVERRIDE:-$(git branch --show-current)}"
 COMMIT=$(git rev-parse --short HEAD)
 
 DOCKERHUB_USERNAME="${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME first}"
