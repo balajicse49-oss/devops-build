@@ -22,9 +22,14 @@ export APP_IMAGE="${REPOSITORY}:latest"
 echo "Deploying $APP_IMAGE"
 
 docker compose pull web
+
+# Remove the existing development or production container if present.
+docker rm -f devops-build-app 2>/dev/null || true
+
 docker compose up -d --no-build --force-recreate web
 
 echo "Waiting for application health check..."
+
 for i in {1..20}; do
   STATUS=$(docker inspect --format='{{.State.Health.Status}}' devops-build-app 2>/dev/null || true)
 
@@ -36,5 +41,5 @@ for i in {1..20}; do
   sleep 3
 done
 
-echo "Health check did not become healthy. Check docker logs devops-build-app"
+echo "Health check failed. Check docker logs devops-build-app"
 exit 1
