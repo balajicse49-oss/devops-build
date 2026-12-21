@@ -13,7 +13,7 @@ pipeline {
             }
         }
 
-        stage('Build and Push Docker Image') {
+        stage('Build and Push Production Image') {
             steps {
                 withCredentials([
                     usernamePassword(
@@ -27,7 +27,7 @@ pipeline {
             }
         }
 
-        stage('Deploy Application') {
+        stage('Deploy Production Application') {
             steps {
                 withCredentials([
                     usernamePassword(
@@ -36,12 +36,12 @@ pipeline {
                         passwordVariable: 'DOCKERHUB_TOKEN'
                     )
                 ]) {
-                    sh 'chmod +x deploy.sh && ./deploy.sh dev'
+                    sh 'chmod +x deploy.sh && ./deploy.sh master'
                 }
             }
         }
 
-        stage('Health Check') {
+        stage('Production Health Check') {
             steps {
                 sh 'curl --fail --silent --show-error http://127.0.0.1/health'
             }
@@ -50,10 +50,10 @@ pipeline {
 
     post {
         success {
-            echo 'Development CI/CD pipeline completed successfully!'
+            echo 'Production CI/CD pipeline completed successfully!'
         }
         failure {
-            echo 'Pipeline failed. Check the stage logs.'
+            echo 'Production pipeline failed. Check the stage logs.'
         }
     }
 }
