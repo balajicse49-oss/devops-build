@@ -44,7 +44,7 @@ pipeline {
 
         stage('Health Check') {
             steps {
-                sh 'curl --fail --silent --show-error http://127.0.0.1/health'
+                sh 'curl --fail --silent --show-error http://127.0.0.1:8081/health'
             }
         }
     }
