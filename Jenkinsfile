@@ -28,18 +28,18 @@ pipeline {
         }
 
         stage('Deploy Application') {
-            steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub-creds',
-                        usernameVariable: 'DOCKERHUB_USERNAME',
-                        passwordVariable: 'DOCKERHUB_TOKEN'
-                    )
-                ]) {
-                    sh 'chmod +x deploy.sh && ./deploy.sh dev'
-                }
-            }
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub-creds',
+                usernameVariable: 'DOCKERHUB_USERNAME',
+                passwordVariable: 'DOCKERHUB_TOKEN'
+            )
+        ]) {
+            sh 'chmod +x deploy.sh && ./deploy.sh dev'
         }
+    }
+}
 
         stage('Health Check') {
             steps {
