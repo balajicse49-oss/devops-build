@@ -4,9 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
     image: ${APP_IMAGE:-devops-build:latest}
-    container_name: devops-build-app
+    container_name: ${APP_CONTAINER_NAME:-devops-build-app}
     ports:
-      - "80:80"
+      - "${APP_PORT:-80}:80"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
